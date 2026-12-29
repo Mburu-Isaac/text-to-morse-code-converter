@@ -72,5 +72,14 @@ class Morse:
 
 class MorseCodeTranslator:
 
-    def __init__(self):
-        pass
+    def __init__(
+            self,
+            morse: Morse | None,
+            unsupported_character="?",
+            character_separator=" ",
+            word_separator="/",
+        ):
+            self.morse = morse
+            self.unsupported_character = unsupported_character
+            self.character_separator = character_separator
+            self.word_separator = word_separator
