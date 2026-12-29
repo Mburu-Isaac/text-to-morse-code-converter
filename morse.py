@@ -63,7 +63,7 @@ MORSE_CODE_MAP = {
 @dataclass(frozen=True)
 class Morse:
 
-    map_morse = field(
+    map_morse: dict["str", "str"] = field(
         default_factory=lambda: MORSE_CODE_MAP.copy()
     )
 
@@ -83,3 +83,6 @@ class MorseCodeTranslator:
             self.unsupported_character = unsupported_character
             self.character_separator = character_separator
             self.word_separator = word_separator
+
+morse = Morse()
+print(morse.lookup_character("i"))
