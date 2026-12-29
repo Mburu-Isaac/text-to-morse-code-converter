@@ -74,18 +74,33 @@ class MorseCodeTranslator:
 
     def __init__(
             self,
-            morse: Morse | None = None,
-            unsupported_character="?",
+            morse=Morse(),
+            unknown_character="?",
             character_separator=" ",
             word_separator="/",
         ):
-            self.morse = morse
-            self.unsupported_character = unsupported_character
+            self.morse = morse 
+            self.unknown_character = unknown_character
             self.character_separator = character_separator
             self.word_separator = word_separator
 
-morse = Morse()
-print(morse.lookup_character("i"))
+
+    def translate_word(self, word: str) -> str:
+
+        translated_characters = []
+
+        for character in word:
+            morse_character_equivalent = self.morse.lookup_character(character=character)
+
+            if morse_character_equivalent is not None:
+                translated_characters.append(morse_character_equivalent)
+            else:
+                translated_characters.append(self.unknown_character)
+
+        return self.character_separator.join(translated_characters)
+        
 
 translator = MorseCodeTranslator()
-print(translator.morse)
+translated_word = translator.translate_word("mburu")
+
+print(translated_word)
