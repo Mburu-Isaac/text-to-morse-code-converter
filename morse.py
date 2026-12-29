@@ -74,7 +74,7 @@ class MorseCodeTranslator:
 
     def __init__(
             self,
-            morse: Morse | None,
+            morse: Morse | None = None,
             unsupported_character="?",
             character_separator=" ",
             word_separator="/",
@@ -86,3 +86,6 @@ class MorseCodeTranslator:
 
 morse = Morse()
 print(morse.lookup_character("i"))
+
+translator = MorseCodeTranslator()
+print(translator.morse)
