@@ -75,9 +75,9 @@ class MorseCodeTranslator:
     def __init__(
             self,
             morse=Morse(),
-            unknown_character="?",
+            unknown_character=" ? ",
             character_separator=" ",
-            word_separator="/",
+            word_separator=" / ",
         ):
             self.morse = morse 
             self.unknown_character = unknown_character
@@ -98,9 +98,21 @@ class MorseCodeTranslator:
                 translated_characters.append(self.unknown_character)
 
         return self.character_separator.join(translated_characters)
-        
+
+    def translate_full_text(self, text):
+        filtered_text = " ".join(text.strip().split())
+
+        if not filtered_text:
+            return ""
+
+        words = filtered_text.split()
+        translated_words = [self.translate_word(word) for word in words]
+
+        return self.word_separator.join(translated_words)
+
+
 
 translator = MorseCodeTranslator()
-translated_word = translator.translate_word("mburu")
+translated_text = translator.translate_full_text("mburu Isaac")
 
-print(translated_word)
+print(translated_text)
