@@ -1,2 +1,5 @@
 __pycahe__/
 __pycache__/morse.cpython-312.pyc
+
+__pycache__/
+*.py[cod]
