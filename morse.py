@@ -1,3 +1,5 @@
+from dataclasses import dataclass, field
+
 MORSE_CODE_MAP = {
     # alphabet
     "A":".-",
@@ -57,6 +59,16 @@ MORSE_CODE_MAP = {
     "(":"-.--.",
     ")":"-.--.-"
 }
+
+@dataclass(frozen=True)
+class Morse:
+
+    map_morse = field(
+        default_factory=lambda: MORSE_CODE_MAP.copy()
+    )
+
+    def lookup_character(self, character):
+        return self.map_morse.get(character.upper())
 
 class MorseCodeTranslator:
 
