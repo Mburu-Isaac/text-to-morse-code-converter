@@ -57,3 +57,8 @@ MORSE_CODE_MAP = {
     "(":"-.--.",
     ")":"-.--.-"
 }
+
+class MorseCodeTranslator:
+
+    def __init__(self):
+        pass
